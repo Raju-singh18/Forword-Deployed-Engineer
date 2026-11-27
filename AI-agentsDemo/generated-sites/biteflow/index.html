@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BiteFlow — discover the best food in your city and get it delivered fast. Great restaurants, live tracking, and zero compromises." />
+  <meta name="theme-color" content="#ff4d2e" />
+  <title>BiteFlow — Big taste. Fast delivery.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2228%22 fill=%22%23ff4d2e%22/><path d=%22M29 26v23c0 10 8 18 18 18h6c10 0 18-8 18-18V26h-8v23c0 6-4 10-10 10s-10-4-10-10V26z%22 fill=%22white%22/></svg>" />
+</head>
+<body>
+  <!-- Announcement -->
+  <div class="announcement" id="announcement">
+    <div class="announcement__inner">
+      <span><i class="dot-pulse"></i> Now delivering in 40+ cities</span>
+      <p class="announcement__message">Free delivery on your first order with code <strong>FIRSTBITE</strong></p>
+      <button class="announcement__close" id="closeAnnouncement" aria-label="Close announcement">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="BiteFlow home">
+        <span class="brand__mark"><i data-lucide="utensils"></i></span>
+        <span class="brand__text">bite<span>flow</span></span>
+      </a>
+
+      <button class="location-button" id="openLocation" aria-haspopup="dialog">
+        <i data-lucide="map-pin"></i>
+        <span class="location-button__copy">
+          <small>Deliver to</small>
+          <strong id="activeLocation">Mumbai</strong>
+        </span>
+        <i data-lucide="chevron-down" class="chevron"></i>
+      </button>
+
+      <div class="header__search">
+        <i data-lucide="search"></i>
+        <input type="search" id="headerSearch" placeholder="Search restaurants or dishes" aria-label="Search restaurants or dishes" />
+        <kbd>⌘ K</kbd>
+      </div>
+
+      <nav class="header__actions" aria-label="Primary navigation">
+        <button class="text-button" id="openLocationMobile">Location</button>
+        <button class="text-button" id="loginBtn">Log in</button>
+        <button class="cart-button" id="openCart" aria-label="Open cart">
+          <i data-lucide="shopping-bag"></i>
+          <span>Order</span>
+          <b class="cart-count" id="cartCount">0</b>
+        </button>
+        <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </nav>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#restaurants">Browse restaurants</a>
+      <a href="#collections">Collections</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#download">Get the app</a>
+      <button id="mobileLogin">Log in</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="eyebrow"><i data-lucide="sparkles"></i> Food delivery, made delightful</div>
+          <h1>Big taste.<br /><em>Zero compromises.</em></h1>
+          <p class="hero__lead">From your favourite comfort food to the city’s hottest new spots — get it delivered fast, every time.</p>
+
+          <form class="hero-search" id="heroSearchForm">
+            <div class="hero-search__field">
+              <i data-lucide="map-pin"></i>
+              <label>
+                <span>Your location</span>
+                <input type="text" id="heroLocation" value="Mumbai, MH" aria-label="Delivery location" />
+              </label>
+            </div>
+            <div class="hero-search__divider"></div>
+            <div class="hero-search__field hero-search__field--time">
+              <i data-lucide="clock-3"></i>
+              <label>
+                <span>Delivery time</span>
+                <select id="deliveryTime" aria-label="Delivery time">
+                  <option>Under 30 min</option>
+                  <option>30–45 min</option>
+                  <option>45–60 min</option>
+                  <option>Any time</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="primary-button primary-button--hero">
+              Find food <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="hero__meta">
+            <div class="avatar-stack" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="" />
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="" />
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="" />
+            </div>
+            <p><strong>2M+ happy food lovers</strong><span>Ordering this week</span></p>
+            <div class="hero__rating">
+              <i data-lucide="star"></i>
+              <strong>4.9</strong>
+              <span>from 18k reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-label="A table full of delicious food">
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=88" alt="A delicious spread of food on a dining table" />
+            <span class="hero-image-wrap__label">Freshly picked for you</span>
+          </div>
+
+          <div class="floating-card floating-card--rating">
+            <div class="floating-card__icon"><i data-lucide="thumbs-up"></i></div>
+            <div>
+              <strong>98%</strong>
+              <span>love our food</span>
+            </div>
+          </div>
+
+          <div class="floating-card floating-card--delivery">
+            <div class="rider-avatar">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=85" alt="BiteFlow delivery partner" />
+              <span></span>
+            </div>
+            <div>
+              <strong>On the way!</strong>
+              <span>Arriving in 18 min</span>
+            </div>
+            <i data-lucide="bike"></i>
+          </div>
+
+          <div class="floating-dish floating-dish--one"><span>🍜</span></div>
+          <div class="floating-dish floating-dish--two"><span>🍕</span></div>
+          <div class="scribble" aria-hidden="true">YUM!</div>
+        </div>
+      </div>
+
+      <div class="container hero-stats" aria-label="BiteFlow statistics">
+        <div><strong>10K+</strong><span>Restaurant partners</span></div>
+        <div><strong>40+</strong><span>Cities covered</span></div>
+        <div><strong>28 min</strong><span>Average delivery</span></div>
+        <div><strong>4.9/5</strong><span>Customer rating</span></div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section categories-section" aria-labelledby="categoriesTitle">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Craving something?</span>
+            <h2 id="categoriesTitle">What are you in the mood for?</h2>
+          </div>
+          <div class="scroll-controls" aria-hidden="true">
+            <button class="scroll-button" data-scroll="prev" data-target="categoryRail"><i data-lucide="arrow-left"></i></button>
+            <button class="scroll-button" data-scroll="next" data-target="categoryRail"><i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+
+        <div class="category-rail" id="categoryRail">
+          <button class="category-card active" data-category="All">
+            <span class="category-card__image"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=420&q=82" alt="All cuisines" /></span>
+            <span>All food</span>
+          </button>
+          <button class="category-card" data-category="Pizza">
+            <span class="category-card__image"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=420&q=82" alt="Pizza" /></span>
+            <span>Pizza</span>
+          </button>
+          <button class="category-card" data-category="Burgers">
+            <span class="category-card__image"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=420&q=82" alt="Burgers" /></span>
+            <span>Burgers</span>
+          </button>
+          <button class="category-card" data-category="Asian">
+            <span class="category-card__image"><img src="https://images.unsplash.com/photo-1526318896980-cf78c088247c?auto=format&fit=crop&w=420&q=82" alt="Asian food" /></span>
+            <span>Asian</span>
+          </button>
+          <button class="category-card" data-category="Biryani">
+            <span class="category-card__image"><img src="https://images.unsplash.com/photo-1563379091339-03247f4ea5cc?auto=format&fit=crop&w=420&q=82" alt="Biryani" /></span>
+            <span>Biryani</span>
+          </button>
+          <button class="category-card" data-category="Desserts">
+            <span class="category-card__image"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=420&q=82" alt="Desserts" /></span>
+            <span>Desserts</span>
+          </button>
+          <button class="category-card" data-category="Healthy">
+            <span class="category-card__image"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=420&q=82" alt="Healthy food" /></span>
+            <span>Healthy</span>
+          </button>
+          <button class="category-card" data-category="Breakfast">
+            <span class="category-card__image"><img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=420&q=82" alt="Breakfast" /></span>
+            <span>Breakfast</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restaurants -->
+    <section class="section restaurants-section" id="restaurants" aria-labelledby="restaurantsTitle">
+      <div class="container">
+        <div class="section-heading section-heading--restaurants">
+          <div>
+            <span class="section-kicker">Curated for you</span>
+            <h2 id="restaurantsTitle">Top restaurants near you</h2>
+            <p id="resultSummary">Showing the tastiest places in Mumbai</p>
+          </div>
+          <button class="filter-trigger" id="filterTrigger">
+            <i data-lucide="sliders-horizontal"></i> Filters <span id="activeFilterCount">0</span>
+          </button>
+        </div>
+
+        <div class="quick-filters" id="quickFilters" aria-label="Quick filters">
+          <button class="filter-chip active" data-filter="all"><i data-lucide="sparkles"></i> Recommended</button>
+          <button class="filter-chip" data-filter="rating"><i data-lucide="star"></i> Rating 4.0+</button>
+          <button class="filter-chip" data-filter="fast"><i data-lucide="zap"></i> Fast delivery</button>
+          <button class="filter-chip" data-filter="veg"><i data-lucide="leaf"></i> Pure veg</button>
+          <button class="filter-chip" data-filter="offer"><i data-lucide="badge-percent"></i> Offers</button>
+          <button class="filter-chip" data-filter="new"><i data-lucide="party-popper"></i> New</button>
+        </div>
+
+        <div class="restaurants-layout">
+          <aside class="filter-panel" id="filterPanel" aria-label="Restaurant filters">
+            <div class="filter-panel__head">
+              <h3>Filters</h3>
+              <button id="clearFilters">Clear all</button>
+            </div>
+
+            <div class="filter-group">
+              <h4>Sort by</h4>
+              <label class="radio-row">
+                <input type="radio" name="sort" value="recommended" checked />
+                <span>Recommended</span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="sort" value="rating" />
+                <span>Highest rated</span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="sort" value="time" />
+                <span>Fastest delivery</span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="sort" value="low" />
+                <span>Price: low to high</span>
+              </label>
+            </div>
+
+            <div class="filter-group">
+              <h4>Price range</h4>
+              <label class="check-row">
+                <input type="checkbox" name="price" value="low" />
+                <span>₹ Low budget</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="price" value="mid" />
+                <span>₹₹ Mid budget</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="price" value="high" />
+                <span>₹₹₹ Premium</span>
+              </label>
+            </div>
+
+            <div class="filter-group">
+              <h4>Dietary</h4>
+              <label class="check-row">
+                <input type="checkbox" name="diet" value="veg" />
+                <span>Pure vegetarian</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="diet" value="vegan" />
+                <span>Vegan options</span>
+              </label>
+            </div>
+
+            <div class="filter-group">
+              <h4>More filters</h4>
+              <label class="check-row">
+                <input type="checkbox" name="extra" value="offers" />
+                <span>Great offers</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="extra" value="new" />
+                <span>Newly added</span>
+              </label>
+            </div>
+
+            <div class="filter-tip">
+              <i data-lucide="lightbulb"></i>
+              <p><strong>Pro tip</strong>Choose “Fast delivery” to see food arriving in under 30 minutes.</p>
+            </div>
+          </aside>
+
+          <div class="restaurants-content">
+            <div class="results-toolbar">
+              <p><strong id="visibleCount">8</strong> places found</p>
+              <label class="sort-select">
+                <span>Sort:</span>
+                <select id="sortSelect" aria-label="Sort restaurants">
+                  <option value="recommended">Recommended</option>
+                  <option value="rating">Highest rated</option>
+                  <option value="time">Fastest delivery</option>
+                  <option value="low">Price: low to high</option>
+                  <option value="high">Price: high to low</option>
+                </select>
+              </label>
+            </div>
+            <div class="restaurant-grid" id="restaurantGrid"></div>
+            <div class="empty-state" id="emptyState" hidden>
+              <span>🍽️</span>
+              <h3>No matches found</h3>
+              <p>Try changing your filters or searching for something different.</p>
+              <button class="secondary-button" id="resetEmpty">Reset filters</button>
+            </div>
+            <button class="load-more" id="loadMore">Show more restaurants <i data-lucide="arrow-down"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo -->
+    <section class="promo-section">
+      <div class="container">
+        <div class="promo-card">
+          <div class="promo-card__copy">
+            <span class="promo-card__tag"><i data-lucide="gift"></i> This week only</span>
+            <h2>Delivery fees?<br /><em>On us.</em></h2>
+            <p>Enjoy zero delivery fees on all orders above ₹499. No codes, no complicated rules.</p>
+            <button class="light-button" id="promoShop">Explore the offer <i data-lucide="arrow-up-right"></i></button>
+          </div>
+          <div class="promo-card__visual">
+            <div class="promo-orbit promo-orbit--one"></div>
+            <div class="promo-orbit promo-orbit--two"></div>
+            <div class="promo-bag">
+              <i data-lucide="shopping-bag"></i>
+              <span>FREE</span>
+            </div>
+            <div class="promo-note promo-note--one">no fees</div>
+            <div class="promo-note promo-note--two">100%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collections -->
+    <section class="section collections-section" id="collections" aria-labelledby="collectionsTitle">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Editor’s picks</span>
+            <h2 id="collectionsTitle">Collections worth craving</h2>
+          </div>
+          <a href="#restaurants" class="inline-link">See all collections <i data-lucide="arrow-right"></i></a>
+        </div>
+
+        <div class="collection-grid">
+          <a class="collection-card collection-card--large" href="#restaurants" data-collection="trending">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85" alt="Trending pizzas" />
+            <span class="collection-card__shade"></span>
+            <div class="collection-card__content">
+              <span class="collection-card__count">42 places</span>
+              <h3>Trending in your city</h3>
+              <p>The spots everyone is talking about</p>
+              <span class="collection-card__arrow"><i data-lucide="arrow-up-right"></i></span>
+            </div>
+          </a>
+          <a class="collection-card" href="#restaurants" data-collection="date">
+            <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=800&q=85" alt="Romantic dinner" />
+            <span class="collection-card__shade"></span>
+            <div class="collection-card__content">
+              <span class="collection-card__count">28 places</span>
+              <h3>Perfect for date night</h3>
+              <span class="collection-card__arrow"><i data-lucide="arrow-up-right"></i></span>
+            </div>
+          </a>
+          <a class="collection-card" href="#restaurants" data-collection="protein">
+            <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=85" alt="Protein-rich food" />
+            <span class="collection-card__shade"></span>
+            <div class="collection-card__content">
+              <span class="collection-card__count">35 places</span>
+              <h3>High protein favourites</h3>
+              <span class="collection-card__arrow"><i data-lucide="arrow-up-right"></i></span>
+            </div>
+          </a>
+          <a class="collection-card" href="#restaurants" data-collection="budget">
+            <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=800&q=85" alt="Great value meals" />
+            <span class="collection-card__shade"></span>
+            <div class="collection-card__content">
+              <span class="collection-card__count">51 places</span>
+              <h3>Big taste, small bill</h3>
+              <span class="collection-card__arrow"><i data-lucide="arrow-up-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how-section" id="how-it-works" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="section-heading section-heading--center">
+          <div>
+            <span class="section-kicker">Simple by design</span>
+            <h2 id="howTitle">Dinner in three easy steps</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-card__number">01</span>
+            <div class="step-card__icon"><i data-lucide="map-pinned"></i></div>
+            <h3>Set your location</h3>
+            <p>Tell us where you are and we’ll show the best kitchens around you.</p>
+          </article>
+          <article class="step-card step-card--accent">
+            <span class="step-card__number">02</span>
+            <div class="step-card__icon"><i data-lucide="salad"></i></div>
+            <h3>Pick your craving</h3>
+            <p>Browse menus, compare ratings and discover dishes loved by locals.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__number">03</span>
+            <div class="step-card__icon"><i data-lucide="bike"></i></div>
+            <h3>Track every bite</h3>
+            <p>Live updates from our kitchen to your doorstep. No guesswork.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- App download -->
+    <section class="download-section" id="download" aria-labelledby="downloadTitle">
+      <div class="container download-card">
+        <div class="download-card__copy">
+          <span class="section-kicker section-kicker--light">BiteFlow in your pocket</span>
+          <h2 id="downloadTitle">Your dinner.<br />One tap away.</h2>
+          <p>Get exclusive drops, live order tracking, and member-only offers in the BiteFlow app.</p>
+          <div class="app-badges">
+            <a href="#download" class="app-badge">
+              <i data-lucide="apple"></i>
+              <span><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+            <a href="#download" class="app-badge">
+              <i data-lucide="play"></i>
+              <span><small>Get it on</small><strong>Google Play</strong></span>
+            </a>
+          </div>
+          <div class="download-rating">
+            <span><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></span>
+            <strong>4.9</strong> from 120k ratings
+          </div>
+        </div>
+
+        <div class="phone-scene" aria-hidden="true">
+          <div class="phone-scene__glow"></div>
+          <div class="phone">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+              <div class="phone__top"><span>9:41</span><span>● ◔ ▰</span></div>
+              <div class="phone__greeting"><small>Good evening,</small><strong>What are we eating?</strong></div>
+              <div class="phone__search"><i data-lucide="search"></i> Search food</div>
+              <div class="phone__banner">
+                <span>60% OFF</span>
+                <strong>Midnight<br />delights</strong>
+                <i data-lucide="arrow-right"></i>
+              </div>
+              <div class="phone__section-title"><strong>Popular near you</strong><span>See all</span></div>
+              <div class="phone__foods">
+                <div><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=220&q=80" alt="" /><span>₹249</span></div>
+                <div><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=220&q=80" alt="" /><span>₹199</span></div>
+                <div><img src="https://images.unsplash.com/photo-1563379091339-03247f4ea5cc?auto=format&fit=crop&w=220&q=80" alt="" /><span>₹299</span></div>
+              </div>
+              <div class="phone__tabs"><i data-lucide="house"></i><i data-lucide="search"></i><i data-lucide="shopping-bag"></i><i data-lucide="user"></i></div>
+            </div>
+          </div>
+          <div class="phone-float phone-float--one">🍜<span>+38%</span></div>
+          <div class="phone-float phone-float--two">🍕<span>Hot</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+      <div class="container newsletter-card">
+        <div>
+          <span class="section-kicker">Stay hungry</span>
+          <h2>Good food stories, straight to your inbox.</h2>
+        </div>
+        <form id="newsletterForm" class="newsletter-form">
+          <label class="sr-only" for="newsletterEmail">Email address</label>
+          <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+          <button type="submit">Keep me posted <i data-lucide="arrow-right"></i></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="brand brand--light">
+          <span class="brand__mark"><i data-lucide="utensils"></i></span>
+          <span class="brand__text">bite<span>flow</span></span>
+        </a>
+        <p>Big taste, fast delivery, and a whole lot of good vibes.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" aria-label="Youtube"><i data-lucide="youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer__links">
+        <h3>Explore</h3>
+        <a href="#restaurants">Restaurants near you</a>
+        <a href="#collections">Trending places</a>
+        <a href="#categoriesTitle">Popular cuisines</a>
+        <a href="#download">BiteFlow app</a>
+      </div>
+      <div class="footer__links">
+        <h3>Company</h3>
+        <a href="#">About us</a>
+        <a href="#">Become a partner</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer__links">
+        <h3>Support</h3>
+        <a href="#">Help centre</a>
+        <a href="#">Safety & quality</a>
+        <a href="#">Contact us</a>
+        <a href="#">Terms & privacy</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2025 BiteFlow Foods Pvt. Ltd. Made with <span>♥</span> for food lovers.</p>
+      <p>All images are for demonstration purposes.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom nav -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="#top" class="active"><i data-lucide="house"></i><span>Home</span></a>
+    <a href="#categoriesTitle"><i data-lucide="search"></i><span>Browse</span></a>
+    <a href="#restaurants"><i data-lucide="grid-2x2"></i><span>Orders</span></a>
+    <button id="mobileCart"><i data-lucide="shopping-bag"></i><span>Cart</span><b id="mobileCartCount">0</b></button>
+    <button id="mobileAccount"><i data-lucide="user"></i><span>Account</span></button>
+  </nav>
+
+  <!-- Restaurant modal -->
+  <div class="modal" id="restaurantModal" role="dialog" aria-modal="true" aria-labelledby="modalRestaurantName" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel restaurant-modal">
+      <button class="modal__close" data-close-modal aria-label="Close"><i data-lucide="x"></i></button>
+      <div id="restaurantModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Location modal -->
+  <div class="modal" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel location-modal">
+      <button class="modal__close" data-close-modal aria-label="Close"><i data-lucide="x"></i></button>
+      <span class="section-kicker">Choose your city</span>
+      <h2 id="locationTitle">Where should we deliver?</h2>
+      <div class="location-search">
+        <i data-lucide="search"></i>
+        <input type="search" id="citySearch" placeholder="Search city or neighbourhood" />
+      </div>
+      <div class="city-list" id="cityList">
+        <button data-city="Mumbai, MH"><span><i data-lucide="map-pin"></i><strong>Mumbai</strong><small>Maharashtra</small></span><i data-lucide="check"></i></button>
+        <button data-city="Bengaluru, KA"><span><i data-lucide="map-pin"></i><strong>Bengaluru</strong><small>Karnataka</small></span><i data-lucide="check"></i></button>
+        <button data-city="Delhi, DL"><span><i data-lucide="map-pin"></i><strong>New Delhi</strong><small>Delhi</small></span><i data-lucide="check"></i></button>
+        <button data-city="Hyderabad, TS"><span><i data-lucide="map-pin"></i><strong>Hyderabad</strong><small>Telangana</small></span><i data-lucide="check"></i></button>
+        <button data-city="Pune, MH"><span><i data-lucide="map-pin"></i><strong>Pune</strong><small>Maharashtra</small></span><i data-lucide="check"></i></button>
+        <button data-city="Chennai, TN"><span><i data-lucide="map-pin"></i><strong>Chennai</strong><small>Tamil Nadu</small></span><i data-lucide="check"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login modal -->
+  <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel login-modal">
+      <button class="modal__close" data-close-modal aria-label="Close"><i data-lucide="x"></i></button>
+      <div class="login-modal__icon"><i data-lucide="utensils"></i></div>
+      <h2 id="loginTitle">Welcome back</h2>
+      <p>Log in to track orders and unlock member-only treats.</p>
+      <form id="loginForm">
+        <label>Phone number<input type="tel" id="phoneInput" placeholder="+91 98765 43210" required /></label>
+        <button type="submit" class="primary-button">Continue with phone</button>
+      </form>
+      <div class="login-modal__divider"><span>or continue with</span></div>
+      <div class="login-modal__options">
+        <button><i data-lucide="mail"></i> Email</button>
+        <button><i data-lucide="chrome"></i> Google</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer__backdrop" id="cartBackdrop"></div>
+    <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-drawer__head">
+        <div>
+          <span class="section-kicker">Your order</span>
+          <h2 id="cartTitle">Cart <span id="cartItemTotal">(0)</span></h2>
+        </div>
+        <button id="closeCart" aria-label="Close cart"><i data-lucide="x"></i></button>
+      </div>
+      <div class="cart-drawer__body" id="cartBody">
+        <div class="cart-empty" id="cartEmpty">
+          <div><i data-lucide="shopping-bag"></i></div>
+          <h3>Your cart is hungry</h3>
+          <p>Add something delicious and it’ll show up here.</p>
+          <button class="secondary-button" id="browseRestaurants">Browse restaurants</button>
+        </div>
+        <div id="cartItems" hidden></div>
+      </div>
+      <div class="cart-drawer__footer" id="cartFooter" hidden>
+        <div class="cart-address"><i data-lucide="map-pin"></i><span><small>Deliver to</small><strong id="cartLocation">Mumbai, MH</strong></span><button>Change</button></div>
+        <div class="cart-bill">
+          <p><span>Item total</span><strong id="subtotal">₹0</strong></p>
+          <p><span>Delivery fee</span><strong id="deliveryFee">₹0</strong></p>
+          <p class="discount-line" id="discountLine"><span>First bite discount</span><strong>− ₹0</strong></p>
+          <p class="cart-total"><span>To pay</span><strong id="totalPay">₹0</strong></p>
+        </div>
+        <button class="primary-button primary-button--full" id="checkoutBtn">Place order <i data-lucide="arrow-right"></i></button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout success -->
+  <div class="modal success-modal" id="successModal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel">
+      <div class="success-modal__icon"><i data-lucide="check"></i></div>
+      <span class="section-kicker">Order confirmed</span>
+      <h2>Hungry?</h2>
+      <p>Your food is being prepared. We’ll send you live updates as it makes its way to you.</p>
+      <div class="success-modal__eta"><i data-lucide="clock-3"></i><span>Estimated arrival</span><strong>28–35 min</strong></div>
+      <button class="primary-button primary-button--full" id="trackOrder">Track my order</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
